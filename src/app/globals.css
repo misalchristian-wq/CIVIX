@@ -1,0 +1,335 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root,
+  html[data-theme="light"] {
+    --civix-bg: #f3f5f9;
+    --civix-sidebar: #ffffff;
+    --civix-card: #ffffff;
+    --civix-card-alt: #f8fafc;
+    --civix-input: #f1f5f9;
+    --civix-border: rgba(15, 23, 42, 0.09);
+    --civix-text: #0f172a;
+    --civix-text-muted: #64748b;
+    --civix-nav-active: #fee2e2;
+    --civix-nav-active-text: #b91c1c;
+    --civix-accent: #dc2626;
+    --civix-accent-hover: #b91c1c;
+  }
+
+  html[data-theme="dark"] {
+    --civix-bg: #121318;
+    --civix-sidebar: #1b1c24;
+    --civix-card: #1b1c24;
+    --civix-card-alt: #232530;
+    --civix-input: #252630;
+    --civix-border: rgba(255, 255, 255, 0.1);
+    --civix-text: #f4f4f5;
+    --civix-text-muted: #9ca3af;
+    --civix-nav-active: #2c2e3b;
+    --civix-nav-active-text: #ffffff;
+    --civix-accent: #ff3b1d;
+    --civix-accent-hover: #e02e12;
+  }
+
+  html {
+    background-color: var(--civix-bg);
+    color: var(--civix-text);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--civix-bg);
+    color: var(--civix-text);
+    font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Theme-aware helper utility classes */
+.bg-app {
+  background-color: var(--civix-bg);
+}
+.bg-sidebar {
+  background-color: var(--civix-sidebar);
+}
+.bg-card {
+  background-color: var(--civix-card);
+}
+.bg-card-alt {
+  background-color: var(--civix-card-alt);
+}
+.bg-input {
+  background-color: var(--civix-input);
+}
+.border-theme {
+  border-color: var(--civix-border);
+}
+.text-primary {
+  color: var(--civix-text);
+}
+.text-muted {
+  color: var(--civix-text-muted);
+}
+
+.civix-red-glow {
+  box-shadow: 0 0 40px rgba(255, 59, 29, 0.14);
+}
+
+.civix-panel-vignette {
+  background: linear-gradient(
+    to top,
+    rgba(11, 11, 13, 0.92) 0%,
+    rgba(11, 11, 13, 0.25) 45%,
+    rgba(11, 11, 13, 0.4) 100%
+  );
+}
+
+/* Animated flowing shortest-path route overlay */
+@keyframes civix-route-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.civix-route-flow {
+  animation: civix-route-flow 0.95s linear infinite;
+}
+
+@keyframes civix-beacon-pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.65);
+  }
+  70% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 14px rgba(220, 38, 38, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+  }
+}
+
+.civix-hazard-pulse {
+  animation: civix-beacon-pulse 1.8s ease-out infinite;
+}
+
+/* Auth Loading Modal Animations */
+@keyframes civix-modal-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes civix-radar-wave {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes civix-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes civix-orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes civix-shimmer-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.civix-modal-pop {
+  animation: civix-modal-pop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.civix-radar-wave {
+  animation: civix-radar-wave 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.civix-radar-wave-delay {
+  animation: civix-radar-wave 2s cubic-bezier(0.22, 1, 0.36, 1) 0.9s infinite;
+}
+
+.civix-orbit-cw {
+  animation: civix-orbit-cw 2.4s linear infinite;
+}
+
+.civix-orbit-ccw {
+  animation: civix-orbit-ccw 3.8s linear infinite;
+}
+
+.civix-shimmer-slide {
+  animation: civix-shimmer-slide 1.35s ease-in-out infinite;
+}
+
+/* Global System Motion & Micro-Interactions */
+@keyframes civix-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes civix-slide-in-right {
+  0% {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes civix-bar-grow {
+  0% {
+    transform: scaleY(0);
+    opacity: 0.35;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes civix-width-grow {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes civix-scan-sweep {
+  0% {
+    top: 4%;
+  }
+  50% {
+    top: 90%;
+  }
+  100% {
+    top: 4%;
+  }
+}
+
+@keyframes civix-pop-burst {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.22);
+  }
+  70% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes civix-bell-wiggle {
+  0%,
+  84%,
+  100% {
+    transform: rotate(0deg);
+  }
+  88% {
+    transform: rotate(12deg);
+  }
+  92% {
+    transform: rotate(-10deg);
+  }
+  96% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes civix-float-slow {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.04);
+  }
+}
+
+.civix-fade-up {
+  animation: civix-fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.civix-slide-in-right {
+  animation: civix-slide-in-right 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.civix-bar-grow {
+  transform-origin: bottom;
+  animation: civix-bar-grow 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.civix-width-grow {
+  transform-origin: left;
+  animation: civix-width-grow 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.civix-scan-sweep {
+  animation: civix-scan-sweep 1.8s ease-in-out infinite;
+}
+
+.civix-pop-burst {
+  animation: civix-pop-burst 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.civix-bell-wiggle {
+  animation: civix-bell-wiggle 4.2s ease-in-out infinite;
+}
+
+.civix-float-slow {
+  animation: civix-float-slow 7s ease-in-out infinite;
+}
+
+/* Master Reduced Motion Kill Switch (Settings -> Animations: Off) */
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
