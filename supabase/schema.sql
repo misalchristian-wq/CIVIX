@@ -324,6 +324,14 @@ create policy "Admins can update any profile role"
   using (public.current_user_role() = 'Administrator')
   with check (public.current_user_role() = 'Administrator');
 
+drop policy if exists "Admins can delete non-self profiles" on public.profiles;
+create policy "Admins can delete non-self profiles"
+  on public.profiles for delete
+  using (
+    public.current_user_role() = 'Administrator'
+    and user_id <> auth.uid()
+  );
+
 -- ---- INFRASTRUCTURE_REPORTS ----
 drop policy if exists "Residents can view own reports" on public.infrastructure_reports;
 create policy "Residents can view own reports"

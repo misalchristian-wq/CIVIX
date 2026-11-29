@@ -11,8 +11,9 @@ import {
   CheckCircle2,
   AlertCircle,
   Sparkles,
+  Type,
 } from "lucide-react";
-import { useTheme } from "./ThemeProvider";
+import { useTheme, type FontSizeMode } from "./ThemeProvider";
 import type { Profile } from "@/lib/types";
 
 function SmoothToggle({
@@ -54,8 +55,14 @@ export function SettingsPanel({
   email: string | null;
 }) {
   const router = useRouter();
-  const { theme, setTheme, animationsEnabled, setAnimationsEnabled } =
-    useTheme();
+  const {
+    theme,
+    setTheme,
+    animationsEnabled,
+    setAnimationsEnabled,
+    fontSize,
+    setFontSize,
+  } = useTheme();
   const [displayName, setDisplayName] = useState(profile.name);
   const [notifyStatus, setNotifyStatus] = useState(true);
   const [notifyDispatch, setNotifyDispatch] = useState(true);
@@ -245,6 +252,75 @@ export function SettingsPanel({
               Dark Mode
             </button>
           </div>
+        </div>
+
+        {/* Text Size / Large Font Accessibility Card */}
+        <div
+          className="civix-fade-up rounded-[26px] border border-theme bg-card p-6 shadow-sm space-y-4"
+          style={{ animationDelay: "90ms" }}
+        >
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#DC2626]/10 text-[#DC2626]">
+                <Type className="h-4 w-4" />
+              </div>
+              <div>
+                <h2 className="text-base font-bold text-primary">
+                  Text Size &amp; Readability
+                </h2>
+                <p className="text-[11px] text-muted">
+                  Scale interface text for comfortable reading
+                </p>
+              </div>
+            </div>
+            <span className="rounded-full bg-[#DC2626]/10 px-2.5 py-0.5 text-[10px] font-extrabold text-[#DC2626]">
+              {fontSize === "normal"
+                ? "100%"
+                : fontSize === "large"
+                  ? "112%"
+                  : "122%"}
+            </span>
+          </div>
+
+          <div className="relative grid grid-cols-3 rounded-2xl border border-theme bg-card-alt p-1.5">
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute top-1.5 bottom-1.5 left-1.5 w-[calc(33.333%-4px)] rounded-xl bg-[#DC2626] shadow-sm transition-transform duration-300 ease-out ${
+                fontSize === "normal"
+                  ? "translate-x-0"
+                  : fontSize === "large"
+                    ? "translate-x-full"
+                    : "translate-x-[200%]"
+              }`}
+            />
+            {(
+              [
+                { id: "normal", label: "Standard", sample: "A" },
+                { id: "large", label: "Large", sample: "A+" },
+                { id: "xlarge", label: "Extra Large", sample: "A++" },
+              ] as Array<{ id: FontSizeMode; label: string; sample: string }>
+            ).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setFontSize(opt.id)}
+                className={`relative z-10 flex flex-col items-center justify-center rounded-xl py-2.5 text-[11px] font-bold transition-colors ${
+                  fontSize === opt.id
+                    ? "text-white"
+                    : "text-muted hover:text-primary"
+                }`}
+              >
+                <span className="text-xs font-extrabold">{opt.sample}</span>
+                <span className="mt-0.5 leading-none">{opt.label}</span>
+              </button>
+            ))}
+          </div>
+
+          <p className="rounded-2xl border border-theme bg-card-alt px-3.5 py-2.5 text-xs text-muted leading-relaxed">
+            <strong className="text-primary">Preview:</strong> Report damaged
+            roads, streetlights, and drainage across Panabo City with clear,
+            readable text across every dashboard.
+          </p>
         </div>
 
         {/* System Animations & Reduced Motion Card */}

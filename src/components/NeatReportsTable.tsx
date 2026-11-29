@@ -160,7 +160,7 @@ export function NeatReportsTable({
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
             aria-label="Filter by category"
-            className="rounded-xl border border-theme bg-card px-3 py-2 text-xs font-semibold text-primary focus:border-[#DC2626] focus:outline-none"
+            className="w-full sm:w-auto rounded-xl border border-theme bg-card px-3 py-2 text-xs font-semibold text-primary focus:border-[#DC2626] focus:outline-none"
           >
             <option value="All">All Categories</option>
             {ISSUE_CATEGORIES.map((cat) => (
@@ -175,7 +175,7 @@ export function NeatReportsTable({
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             aria-label="Filter by status"
-            className="rounded-xl border border-theme bg-card px-3 py-2 text-xs font-semibold text-primary focus:border-[#DC2626] focus:outline-none"
+            className="w-full sm:w-auto rounded-xl border border-theme bg-card px-3 py-2 text-xs font-semibold text-primary focus:border-[#DC2626] focus:outline-none"
           >
             <option value="All">All Statuses</option>
             {REPORT_STATUSES.map((st) => (
@@ -190,7 +190,7 @@ export function NeatReportsTable({
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value)}
             aria-label="Filter by priority"
-            className="rounded-xl border border-theme bg-card px-3 py-2 text-xs font-semibold text-primary focus:border-[#DC2626] focus:outline-none"
+            className="w-full sm:w-auto rounded-xl border border-theme bg-card px-3 py-2 text-xs font-semibold text-primary focus:border-[#DC2626] focus:outline-none"
           >
             <option value="All">All Priorities</option>
             {PRIORITY_LEVELS.map((level) => (
@@ -246,8 +246,8 @@ export function NeatReportsTable({
             </span>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+          <div className="overflow-x-auto -mx-1 px-1">
+            <table className="w-full min-w-[680px] text-left border-collapse">
               <thead>
                 <tr className="border-b border-theme text-[10px] font-bold uppercase tracking-wider text-muted">
                   <th className="py-3 pr-4">Report &amp; Location</th>

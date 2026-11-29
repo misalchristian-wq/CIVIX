@@ -119,16 +119,16 @@ export function AppShell({
   return (
     <div className="min-h-screen w-full bg-app text-primary flex flex-col lg:flex-row transition-colors duration-200">
       {/* Mobile Header */}
-      <div className="flex lg:hidden items-center justify-between border-b border-theme px-4 py-3.5 bg-sidebar sticky top-0 z-30">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#DC2626] to-[#FF5A3D] text-xs font-extrabold text-white">
+      <div className="flex lg:hidden items-center justify-between gap-2 border-b border-theme px-4 py-3.5 bg-sidebar sticky top-0 z-30">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#DC2626] to-[#FF5A3D] text-xs font-extrabold text-white">
             {initials}
           </div>
-          <div>
-            <p className="text-sm font-bold text-primary leading-tight">
+          <div className="min-w-0">
+            <p className="truncate text-sm font-bold text-primary leading-tight">
               {profile.name}
             </p>
-            <p className="text-[11px] text-muted">{profile.role}</p>
+            <p className="truncate text-[11px] text-muted">{profile.role}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -284,7 +284,7 @@ export function AppShell({
       </aside>
 
       {/* Full-Width Edge-to-Edge Main Workspace */}
-      <main className="flex-1 min-w-0 min-h-screen bg-app p-4 sm:p-6 lg:p-7">
+      <main className="flex-1 min-w-0 overflow-x-hidden min-h-screen bg-app p-4 sm:p-6 lg:p-7">
         {children}
       </main>
     </div>

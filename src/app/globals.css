@@ -37,6 +37,16 @@
     background-color: var(--civix-bg);
     color: var(--civix-text);
     scroll-behavior: smooth;
+    font-size: 100%;
+    transition: font-size 160ms ease-out;
+  }
+
+  html[data-font-size="large"] {
+    font-size: 112.5%;
+  }
+
+  html[data-font-size="xlarge"] {
+    font-size: 122%;
   }
 
   body {
@@ -44,6 +54,7 @@
     color: var(--civix-text);
     font-family: "Montserrat", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
 }
 

@@ -322,9 +322,9 @@ export function CityMapPanel({
           </div>
 
           {/* Right Dropdown Controls: Status + Single Issue Isolation */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             {/* Status Filter */}
-            <div className="relative flex items-center">
+            <div className="relative flex items-center w-full sm:w-auto">
               <Filter className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-muted" />
               <select
                 value={statusFilter}
@@ -333,7 +333,7 @@ export function CityMapPanel({
                   setFocusSingleId("ALL");
                 }}
                 aria-label="Filter map pins by status"
-                className="rounded-xl border border-theme bg-card pl-8 pr-3 py-1.5 text-xs font-bold text-primary focus:border-[#DC2626] focus:outline-none"
+                className="w-full sm:w-auto rounded-xl border border-theme bg-card pl-8 pr-3 py-1.5 text-xs font-bold text-primary focus:border-[#DC2626] focus:outline-none"
               >
                 <option value="All">All Statuses</option>
                 <option value="Submitted">Submitted (Red)</option>
@@ -344,13 +344,13 @@ export function CityMapPanel({
             </div>
 
             {/* Single-Issue Focus Selector (view one at a time vs all at once) */}
-            <div className="relative flex items-center">
+            <div className="relative flex items-center w-full sm:w-auto">
               <Eye className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[#DC2626]" />
               <select
                 value={focusSingleId}
                 onChange={(e) => handleSelectSingleFocus(e.target.value)}
                 aria-label="Display all matching pins or isolate a single issue"
-                className="max-w-[230px] rounded-xl border border-theme bg-card pl-8 pr-3 py-1.5 text-xs font-bold text-primary focus:border-[#DC2626] focus:outline-none"
+                className="w-full sm:w-auto sm:max-w-[230px] rounded-xl border border-theme bg-card pl-8 pr-3 py-1.5 text-xs font-bold text-primary focus:border-[#DC2626] focus:outline-none"
               >
                 <option value="ALL">
                   Show All Matching ({matchingReports.length})

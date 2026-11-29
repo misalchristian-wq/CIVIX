@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
 export type ThemeMode = "light" | "dark";
+export type FontSizeMode = "normal" | "large" | "xlarge";
 
 interface ThemeContextValue {
   theme: ThemeMode;
@@ -11,6 +12,8 @@ interface ThemeContextValue {
   animationsEnabled: boolean;
   setAnimationsEnabled: (enabled: boolean) => void;
   toggleAnimations: () => void;
+  fontSize: FontSizeMode;
+  setFontSize: (size: FontSizeMode) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
@@ -20,11 +23,14 @@ const ThemeContext = createContext<ThemeContextValue>({
   animationsEnabled: true,
   setAnimationsEnabled: () => {},
   toggleAnimations: () => {},
+  fontSize: "normal",
+  setFontSize: () => {},
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemeMode>("light");
   const [animationsEnabled, setAnimationsEnabledState] = useState<boolean>(true);
+  const [fontSize, setFontSizeState] = useState<FontSizeMode>("normal");
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem(
@@ -50,6 +56,16 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
     setAnimationsEnabledState(initialMotion);
     document.documentElement.dataset.motion = initialMotion ? "on" : "off";
+
+    const savedFont = window.localStorage.getItem(
+      "civix-font-size"
+    ) as FontSizeMode | null;
+    const initialFont: FontSizeMode =
+      savedFont === "large" || savedFont === "xlarge" || savedFont === "normal"
+        ? savedFont
+        : "normal";
+    setFontSizeState(initialFont);
+    document.documentElement.dataset.fontSize = initialFont;
   }, []);
 
   function setTheme(mode: ThemeMode) {
@@ -72,6 +88,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setAnimationsEnabled(!animationsEnabled);
   }
 
+  function setFontSize(size: FontSizeMode) {
+    setFontSizeState(size);
+    window.localStorage.setItem("civix-font-size", size);
+    document.documentElement.dataset.fontSize = size;
+  }
+
   return (
     <ThemeContext.Provider
       value={{
@@ -81,6 +103,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         animationsEnabled,
         setAnimationsEnabled,
         toggleAnimations,
+        fontSize,
+        setFontSize,
       }}
     >
       {children}
